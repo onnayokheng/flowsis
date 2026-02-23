@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowSis - System Workflow Designer</title>
+  <link href="/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-canvas-bg text-text-primary h-screen overflow-hidden">
+  <!-- Header -->
+  <header class="h-12 bg-canvas-surface border-b border-canvas-border flex items-center justify-between px-4">
+    <div class="flex items-center gap-4">
+      <h1 class="text-lg font-semibold">FlowSis</h1>
+      <div class="h-6 w-px bg-canvas-border"></div>
+      <div class="flex items-center gap-1">
+        <button id="btn-new" class="flex items-center gap-1.5 px-3 py-1.5 text-sm text-text-secondary hover:text-text-primary hover:bg-canvas-border/30 rounded transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          New
+        </button>
+        <button id="btn-import" class="flex items-center gap-1.5 px-3 py-1.5 text-sm text-text-secondary hover:text-text-primary hover:bg-canvas-border/30 rounded transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          Import
+        </button>
+        <button id="btn-export" class="flex items-center gap-1.5 px-3 py-1.5 text-sm text-text-secondary hover:text-text-primary hover:bg-canvas-border/30 rounded transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Export
+        </button>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <span id="project-name" class="text-sm text-text-secondary cursor-pointer hover:text-text-primary transition-colors" title="Double-click to edit">Untitled Project</span>
+    </div>
+    <div class="flex items-center gap-1">
+      <button id="btn-undo" class="flex items-center gap-1 px-2 py-1.5 text-sm text-text-secondary hover:text-text-primary hover:bg-canvas-border/30 rounded transition-colors" title="Undo (Ctrl+Z)">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
+      </button>
+      <button id="btn-redo" class="flex items-center gap-1 px-2 py-1.5 text-sm text-text-secondary hover:text-text-primary hover:bg-canvas-border/30 rounded transition-colors" title="Redo (Ctrl+Shift+Z)">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 10h-10a8 8 0 00-8 8v2M21 10l-6 6m6-6l-6-6"/></svg>
+      </button>
+      <div class="h-6 w-px bg-canvas-border"></div>
+      <button id="btn-theme" class="flex items-center gap-1 px-2 py-1.5 text-sm text-text-secondary hover:text-text-primary hover:bg-canvas-border/30 rounded transition-colors" title="Toggle theme">
+        <svg id="theme-icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg id="theme-icon-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+      <div class="h-6 w-px bg-canvas-border"></div>
+      <span id="zoom-level" class="text-sm text-text-secondary">100%</span>
+    </div>
+  </header>
+
+  <div class="flex h-[calc(100vh-48px)]">
+    <!-- Sidebar -->
+    <aside class="w-60 bg-canvas-surface border-r border-canvas-border flex flex-col">
+      <!-- Search -->
+      <div class="p-3 border-b border-canvas-border">
+        <input 
+          type="text" 
+          id="search-components" 
+          placeholder="Search components..."
+          class="w-full px-3 py-2 bg-canvas-bg border border-canvas-border rounded text-sm text-text-primary placeholder-text-secondary focus:outline-none focus:border-accent"
+        >
+      </div>
+
+      <!-- Component Categories -->
+      <div class="flex-1 overflow-y-auto p-3 space-y-4" id="component-list">
+        <!-- Categories will be rendered by JS -->
+      </div>
+    </aside>
+
+    <!-- Canvas Area -->
+    <main class="flex-1 relative overflow-hidden">
+      <!-- Canvas Container -->
+      <div id="canvas-container" class="absolute inset-0 canvas-grid">
+        <svg id="canvas" class="w-full h-full">
+          <!-- Connections layer -->
+          <g id="connections-layer"></g>
+          <!-- Nodes layer -->
+          <g id="nodes-layer"></g>
+        </svg>
+      </div>
+
+      <!-- Zoom Controls -->
+      <div class="absolute bottom-4 right-4 flex items-center gap-2 bg-canvas-surface border border-canvas-border rounded px-2 py-1">
+        <button id="btn-zoom-out" class="w-8 h-8 flex items-center justify-center text-text-secondary hover:text-text-primary">-</button>
+        <button id="btn-zoom-reset" class="px-2 text-sm text-text-secondary hover:text-text-primary">Reset</button>
+        <button id="btn-zoom-in" class="w-8 h-8 flex items-center justify-center text-text-secondary hover:text-text-primary">+</button>
+      </div>
+    </main>
+
+    <!-- Properties Panel -->
+    <aside id="properties-panel" class="w-64 bg-canvas-surface border-l border-canvas-border hidden">
+      <div class="p-3 border-b border-canvas-border">
+        <h2 class="text-sm font-medium">Properties</h2>
+      </div>
+      <div id="properties-content" class="p-3 space-y-4">
+        <p class="text-sm text-text-secondary">Select a node to edit its properties</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Export Modal -->
+  <div id="export-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center hidden z-50">
+    <div class="bg-canvas-surface border border-canvas-border rounded-lg w-80">
+      <div class="p-4 border-b border-canvas-border">
+        <h2 class="font-medium">Export</h2>
+      </div>
+      <div class="p-4 space-y-2">
+        <button id="export-json" class="w-full px-4 py-2 text-sm bg-canvas-bg border border-canvas-border rounded hover:border-accent text-left">Export as JSON</button>
+        <button id="export-png" class="w-full px-4 py-2 text-sm bg-canvas-bg border border-canvas-border rounded hover:border-accent text-left">Export as PNG</button>
+        <button id="export-svg" class="w-full px-4 py-2 text-sm bg-canvas-bg border border-canvas-border rounded hover:border-accent text-left">Export as SVG</button>
+      </div>
+      <div class="p-4 border-t border-canvas-border flex justify-end">
+        <button id="export-cancel" class="px-4 py-2 text-sm text-text-secondary hover:text-text-primary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for import -->
+  <input type="file" id="import-input" accept=".json" class="hidden">
+
+  <!-- Scripts -->
+  <script src="/js/components.js"></script>
+  <script src="/js/sidebar.js"></script>
+  <script src="/js/canvas.js"></script>
+  <script src="/js/connections.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

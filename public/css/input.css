@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light mode (default) */
+:root {
+  --canvas-bg: #f5f5f5;
+  --canvas-surface: #ffffff;
+  --canvas-border: #e0e0e0;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --node-bg: #ffffff;
+  --node-stroke: #d0d0d0;
+  --connection-stroke: #3b82f6;
+}
+
+/* Dark mode */
+.dark {
+  --canvas-bg: #0f0f0f;
+  --canvas-surface: #1a1a1a;
+  --canvas-border: #2a2a2a;
+  --text-primary: #e5e5e5;
+  --text-secondary: #888888;
+  --node-bg: #1a1a1a;
+  --node-stroke: #2a2a2a;
+  --connection-stroke: #3b82f6;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--canvas-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--canvas-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Canvas grid pattern - light mode */
+.canvas-grid {
+  background-image: 
+    linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Canvas grid pattern - dark mode */
+.dark .canvas-grid {
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+}
+
+/* Connection line animation */
+@keyframes flowAnimation {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.connection-line-animated {
+  stroke-dasharray: 4 4;
+  animation: flowAnimation 1s linear infinite;
+}
+
+/* Node styles */
+.node {
+  cursor: move;
+  user-select: none;
+}
+
+.node:hover {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.node.selected {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Connection points */
+.connection-point {
+  cursor: crosshair;
+}
+
+.connection-point:hover {
+  fill: #3b82f6 !important;
+}
+
+/* Sidebar component */
+.component-item {
+  cursor: grab;
+}
+
+.component-item:active {
+  cursor: grabbing;
+}
+
+.component-item:hover {
+  background-color: var(--canvas-border);
+}
+
+/* Canvas cursor */
+#canvas-container {
+  cursor: grab;
+}
+
+#canvas-container:active {
+  cursor: grabbing;
+}
